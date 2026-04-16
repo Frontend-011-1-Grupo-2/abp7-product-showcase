@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineProps, ref } from 'vue';
+import { computed, defineProps } from 'vue';
 import { useStore } from 'vuex';
 
 const store = useStore()

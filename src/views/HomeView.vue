@@ -1,6 +1,6 @@
 <script setup>
 import ProductList from '@/components/ProductList.vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useStore } from 'vuex';
 
 const store = useStore()
@@ -49,7 +49,7 @@ onMounted(async () => {
     <!-- Filtro por categoría -->
     <v-col cols="12" md="3">
       <v-select class="text-capitalize" label="Categoría" :items="categoriasItems" item-title="title" item-value="value"
-        @update:modelValue="onCategoria" hide-details></v-select>
+        @update:modelValue="onCategoria" hide-details data-cy="category-filter"></v-select>
     </v-col>
     <!-- Filtro precio mínimo -->
     <v-col cols="12" md="3">
@@ -71,6 +71,6 @@ onMounted(async () => {
   <p>Favoritos: {{ totalFavoritos }}</p>
 
   <div v-if="loading">Cargando productos...</div>
-  <div v-else-if="error" class="text-red">{{ error }}</div>
+  <div v-else-if="error" class="text-red" data-test="error-msg">{{ error }}</div>
   <ProductList v-else :products="productosFiltrados" />
 </template>

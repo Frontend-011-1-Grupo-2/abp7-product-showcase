@@ -14,7 +14,7 @@ const props = defineProps({
 <template>
   <div>
     <v-row>
-      <v-col v-for="product in props.products" :key="product._id" cols="12" md="6" lg="4" xl="3">
+      <v-col v-for="product in props.products" :key="product._id" cols="12" md="6" lg="4" xl="3" data-cy="product-card">
         <ProductCard :product="product" />
       </v-col>
     </v-row>

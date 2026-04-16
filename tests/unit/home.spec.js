@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { mount, flushPromises } from '@vue/test-utils';
 import HomeView from '@/views/HomeView.vue';
 import apiClient from '@/api/apiClient';
 import { createStore } from 'vuex';
@@ -45,6 +45,9 @@ describe('HomeView.vue', () => {
         stubs: vuetifyStubs,
       },
     });
+
+    // En componente HomeView.vue el hook onMounted es una funcion asincrona (usa await) para llamar a la accion fetchProducts. En el test, Vue Test Utils lo monta de forma sincrona por lo que todo se evalua antes de que la promesa de fetchProducts se resuelva.
+    await flushPromises(); // para que test espere que promesas pendientes se resuelvan (como la de la API)
 
     expect(wrapper.find('[data-test="error-msg"]').exists()).toBe(true);
   });

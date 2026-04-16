@@ -4,7 +4,7 @@ describe('Product Filter', () => {
   beforeEach(() => {
     cy.intercept('GET', '**/products*', {
       statusCode: 200,
-      fixtures: 'products.json',
+      fixture: 'products.json', // hubo un error de tipeo, decía fixtures y debe ser fixture
     }).as('getProducts');
   });
 
@@ -14,8 +14,10 @@ describe('Product Filter', () => {
     cy.wait('@getProducts');
 
     cy.get('[data-cy="category-filter"]').click();
-    cy.contains('women').click();
+    cy.get('.v-list-item').contains('kids').click(); // nos aseguramos de que se ve el item de lista del select con la palabra kids y luego hacemos click para filtrar
 
-    cy.get('[data-cy="product-card"]').should('be.visible');
+    cy.get('[data-cy="product-card"]')
+      .should('be.visible')
+      .and('have.length', 1);
   });
 });

@@ -1,5 +1,8 @@
 <script setup>
-import { defineProps, ref } from 'vue';
+import { computed, defineProps, ref } from 'vue';
+import { useStore } from 'vuex';
+
+const store = useStore()
 
 const props = defineProps({
   product: {
@@ -8,9 +11,10 @@ const props = defineProps({
   }
 })
 
-const esFavorito = ref(false)
+const esFavorito = computed(() => store.getters['favoritos/esFavorito'](props.product._id))
+
 const toggleFavorito = () => {
-  esFavorito.value = !esFavorito.value
+  store.dispatch('favoritos/toggleFavorito', props.product)
 }
 </script>
 
